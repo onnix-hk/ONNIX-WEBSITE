@@ -1,0 +1,336 @@
+<template>
+  <header class="sticky-top mx-auto">
+    <nav class="navbar navbar-dark">
+      <div class="container" style="z-index: 1080;">
+        <div class="d-flex align-items-center flex-1">
+          <a class="navbar-brand py-0" href="/zh/index.html">
+            <img id="logo" src="/assets/img/logo.png" />
+          </a>          
+          <ul id="navLeft" class="navbar-nav flex-row ms-4 me-auto d-none d-lg-flex">
+            <li class="nav-item fw-bold me-3">
+              <a class="nav-link" data-target="#HOME" href="/zh/index.html">主頁</a>
+            </li>
+            <li class="nav-item fw-bold me-3">
+              <a class="nav-link" data-target="#ABOUT" href="/zh/index.html#ABOUT">關於</a>
+            </li>
+            <li class="nav-item fw-bold me-3">
+              <a class="nav-link" data-target="#CONTACT" href="/zh/index.html#CONTACT">聯絡我們</a>
+            </li>
+            <li class="nav-item fw-bold me-3">
+              <a class="nav-link" data-target="#PRODUCT" href="/zh/product/index.html">產品列表</a>
+            </li>            
+          </ul>
+          <ul class="navbar-nav flex-row ms-auto align-items-center ">
+            <li class="nav-item navbar-text mb-1 me-3">
+              <img src="/assets/img/global.svg" height="18" />
+            </li>
+            <li class="nav-item fw-bold me-3 text-nowrap">
+              <a class="nav-link" href="/en/index.html" data-lang="en">ENG</a>
+            </li>
+            <li class="nav-item fw-bold me-3 text-nowrap">
+              <a class="nav-link active" href="/zh/index.html" data-lang="zh">中文</a>
+            </li>
+          </ul>        
+          <div class="d-flex align-items-center ms-3 ms-lg-auto">
+            <div class="d-flex align-items-center">
+              <div class="d-flex align-items-center position-relative" style="z-index: 1000;">
+                <input type="text" id="search-bar" placeholder="搜尋..." />
+                <i class="bi bi-x-lg " ></i>
+              </div>
+              <button id="search-button" class="text-white" onclick="openSearchBar()">
+                <i class="bi bi-bold bi-search position-relative" style="z-index: -1;"></i>
+              </button> 
+            </div>         
+            <button id="sidebar-button" class="text-white" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" onclick="document.getElementById('sidebar').classList.contains('show') ? this.classList.remove('active') : this.classList.add('active')">
+              <i class="bi bi-bold bi-columns-gap"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="offcanvas offcanvas-end" data-bs-keyboard="false" tabindex="-1" id="sidebar" aria-labelledby="offcanvasRightLabel">
+        <div class="offcanvas-body p-0 d-flex flex-column">
+          <div class="container my-auto pt-5">
+            <div class="row py-4">
+              <div class="col-lg-6 offset-lg-2 order-2 orderlg-1 pb-3" id="navContent">               
+              </div>
+              <div class="col-lg-4 my-auto order-1 order-lg-2 pb-3">
+                <div class="small text-secondary">
+                  始於2015
+                </div>
+                <div class="fs-1 fw-bolder text-main my-2 my-lg-5">
+                  本公司提供
+                </div>
+                <div class="small text-secondary">
+                  多種類油產品
+                </div>                
+              </div>
+            </div>
+          </div>
+          <div class="container my-3">
+            <div class="row align-items-center">
+              <div class="col-lg-2 col-auto">
+                © 2022.
+              </div>
+              <div class="col-lg-3 col-auto text-secondary fs-4">
+                <a href="https://www.facebook.com/OnNixHK/" target="_blank" class="me-2"> 
+                  <i class="bi bi-facebook"></i>
+                </a>
+                <a href="#" target="_blank"> 
+                  <i class="bi bi-instagram"></i>
+                </a>                
+              </div>
+              <div class="col-lg-3 col-auto">
+                <a href="/en/index.html" data-lang="en" class="me-2 text-secondary">
+                  ENG
+                </a>
+                <a href="/zh/index.html" data-lang="zh" class="me-2"> 
+                  中文
+                </a>
+              </div>
+              <div class="col-lg-4 col-auto">
+                <a href="/en/privacy-policy.html">
+                  PRIVACY <span class="d-none d-sm-inline">POLICY</span>
+                </a>            
+              </div>              
+            </div>
+          </div>
+        </div>
+      </div>      
+    </nav>
+  </header>
+</template>
+<style>
+  header {
+    position: relative;
+    background-color: rgba(0,0,0,.8);
+  }
+  header:after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-top: 40px solid var(--main-color);
+    clear: both;
+    z-index: -1;
+  }
+  header #search-bar{
+    background-color: #000000;
+    border: none;
+    border-left: solid 1px #ffffff;
+    color: white;
+    width: 1px;
+    transition: all .5s ease;
+    position: absolute;
+    right: 0;
+    top: 0;   
+    padding: 0;
+  }
+  header #search-bar.active{
+    width: 180px;
+    right: 32px;
+  }
+  header #search-bar + .bi-x-lg {
+    visibility: hidden;
+  }
+  header #search-bar.active + .bi-x-lg {
+    visibility: visible;
+  }
+  header #search-bar.active:focus{
+    border-left: none;
+  }
+  header #sidebar-button{
+    position: relative;
+    transition: all .5s ease;
+  }
+  header #sidebar-button.active{
+    transform: rotate(90deg);
+    text-shadow: 0 0 4px #fff, 0 0 8px #fff, 0 0 16px #fff;
+  }
+  header #sidebar-button.active::after{
+    content: "close";
+    position: absolute;
+    transform: rotate(-90deg);
+    left: 18px;
+    animation: fadeInLeft 1s ease;
+  }
+  @keyframes fadeInLeft {
+    0% {
+      opacity: 0;
+      bottom: 40px;
+    }
+    50%{
+      opacity: 0;
+      bottom: 40px;
+    }
+    100% {
+      opacity: 1;
+      bottom: 0;
+    }
+  }
+  header .nav-item > .nav-header{
+    display: flex;
+    font-size: 21px;
+    position: relative;
+  }
+  header .nav-item > .nav-header::after{
+    content: " ";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 0;
+    background-color: var(--main-color);
+    transition: all .5s ease;
+  }  
+  header .nav-item > .nav-header a{
+    display: flex;
+  }
+  
+  header .nav-item > .nav-header:hover::after, header .nav-item > .nav-header.active::after{
+    width: 100%;
+  }
+  header .nav-item > .nav-header:hover *, header .nav-item > .nav-header.active *{
+    color: var(--main-color) !important;
+  }
+  header .nav-item > .nav-header.active + .dropdown-content {
+    height: auto;
+  }
+  header .nav-item > .dropdown-content{
+    height: 0;
+    overflow: hidden;
+  }
+  header .nav-item > .dropdown-content > a{
+    font-size: 18px;
+    display: block;
+    margin-bottom: 1rem;
+  }
+  header .nav-header.active + .dropdown-content{
+    padding: 1rem 0;
+  }
+  header .nav-item > .dropdown-content > a:hover{
+    color: var(--main-color);
+  }
+  header #logo {
+    height: 64px;
+  }
+  @media (max-width: 768px) {
+    header #logo {
+      height: 48px;
+    }
+  }
+  #sidebar{
+    width: 100%;
+    height: 100%;
+    overflow-y: scroll;
+    background-image: url('/assets/img/header-bg.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: white;
+  }
+  #sidebar::before{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    content: " ";
+    left: 0;
+    top: 0;
+    background-color: rgba(0,0,0,.8);
+    z-index: -1;
+  }
+</style>
+
+<script>
+  const openSearchBar = () => {
+    let searchBar = document.getElementById('search-bar');
+    if(searchBar.classList.contains('active')){
+      window.location.href = '/zh/product/index.html?search='+searchBar.value;
+    }
+    searchBar.classList.add('active'); 
+    document.getElementById('search-bar').focus();
+    document.getElementById('search-bar').value = '';
+  }
+  document.addEventListener('click', (event) => {
+    if(event.target.id !== 'search-button' && event.target.id !== 'search-bar') {
+      document.getElementById('search-bar').classList.remove('active');
+    }
+  })
+  let checkHash = () => {
+    let currentHash = '';
+    if(window.location.pathname === '/zh/index.html') {
+      currentHash = '#HOME';
+    };
+    if(window.location.hash === '#ABOUT' || window.location.hash === '#CONTACT'){
+      currentHash = window.location.hash;
+    }
+    if(window.location.pathname.startsWith('/zh/product/')) {
+      currentHash = '#PRODUCT';
+    }
+    let nextHash = document.querySelector('.nav-link[data-target="'+currentHash+'"]');
+    if(nextHash) {
+      document.querySelector('#navLeft .nav-link.active')?.classList.remove('active');
+      nextHash.classList.add('active');
+    };
+  };
+  window.addEventListener('hashchange',() => {
+    checkHash();
+    let sidebarTarget = document.getElementById('sidebar');
+    if(sidebarTarget.classList.contains('show')){
+      document.getElementById('sidebar-button').click();
+    }
+  });
+  checkHash();
+
+  let navContainer = document.querySelector('#navContent');
+  $store.nav.forEach( (navGroup, index) => {
+    let navEle = document.createElement('div');
+    navEle.classList.add('nav-item');
+
+    let navEleHeader = document.createElement('div');
+    navEleHeader.className = 'nav-header mb-4';
+    navEleHeader.setAttribute('role', 'button');
+    let navIndex = (index + 1).toString().padStart(2, "0");
+    navEleHeader.innerHTML = `
+      <a href="${navGroup.handle}">
+        <span class="me-5 text-secondary">${navIndex}</span>
+        <span class="text-wrap">${navGroup.title}</span>
+      </a>
+    `;
+    navEle.appendChild(navEleHeader);
+
+    if(navGroup.items.length > 0) {
+      navEleHeader.addEventListener('click', (event) => {
+        navEleHeader.classList.toggle('active');
+      })
+      let navContent = document.createElement('div');
+      navContent.classList.add('dropdown-content');
+      navContent.innerHTML = '';
+      navGroup.items.forEach(subNav => {
+        navContent.innerHTML += `
+          <a href="#">
+            <span class="me-5 text-secondary invisible">00</span>
+            <span class="text-wrap">Passenger And Light Commercial</span>   
+          </a>
+        `;
+      })
+      navEle.appendChild(navContent);
+    };
+
+    navContainer.appendChild(navEle);
+  })
+
+  if($components.header?.dataset.position === 'fixed'){
+    document.querySelector('header').className = 'fixed-top mx-auto ';
+  }
+
+  document.querySelectorAll('[data-lang="zh"]').forEach( link => {
+    link.href = window.location.origin + window.location.pathname.replace(/^.{3}/g, '/zh');
+  });
+
+  document.querySelectorAll('[data-lang="en"]').forEach( link => {
+    link.href = window.location.origin + window.location.pathname.replace(/^.{3}/g, '/en');
+  });
+
+</script>

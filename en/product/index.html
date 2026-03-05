@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>機油 | OnNix OIL | 潤滑油產品</title>
+    <meta name="description" content="OnNix-私家車-客貨車-偈油-Engine Oil-5W30-5W40-PAO 5W30-PAO 5W40-貨車-偈油-Engine Oil-15W40-10W40-泵油-Hydraulic Oil-AW32-AW46-AW68-HD32-HD46-HD68" />
+    <link rel="icon" href="/assets/img/favicon.png">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <script type="module" src="/en/js/app.js"></script>
+    <script src="/assets/plugins/bootstrap-5.2.0/js/bootstrap.bundle.min.js" defer></script> 
+  </head>
+  <body>
+    <include src="/en/components/header.html" id="header" data-position="fixed"></include>
+    <main>
+      <section class="banner position-relative bg" style="background-image: url('/assets/img/product-bg.webp'); height: 480px;">
+        <div class="filter"></div>
+        <div class="position-relative d-flex h-100 w-100">
+          <div class="m-auto">
+            <h1 class="text-nowrap mb-0 text-shadow"><span class="fw-lighter">WHAT WE</span> <span class="fw-bolder">OFFER</span></h1>
+            <div class="bg-main d-flex ms-auto" style="width: 128px; height: 4px; margin-top: 4px;"></div>
+          </div>
+        </div>
+      </section>
+      <section id="breadcrumb" class="position-relative bg-100">
+        <div class="container border-secondary border-start border-end">
+          <div class="row">
+            <div class="col-sm-auto col-auto order-2 order-sm-1 border-secondary border-end">
+              <button class="btn text-secondary" id="listBtn">
+                <i class="bi bi-view-stacked"></i>
+              </button>
+              <button class="btn text-secondary" id="gridBtn">
+                <i class="bi bi-grid-1x2"></i>
+              </button>
+            </div>
+            <div class="col-sm-auto col-12 ms-auto order-1 order-sm-2 border-secondary border-start border-end">
+              <div class="d-flex">
+                <input type="text" class="form-control bg-transparent border-0 text-white outline-0" placeholder="Keywords..." id="keywordField" />
+                <button class="btn text-white border-0" id="addKeywordBtn" >
+                  <i class="bi bi-bold bi-plus-lg"></i>
+                </button>
+              </div>
+            </div>
+            <div class="col-sm-auto col-auto order-3 ms-auto ms-sm-0">
+              <button class="btn text-secondary" id="minsBtn">
+                <i class="bi bi-chevron-left"></i>
+              </button>
+              <button class="btn text-white border-0 text-white opacity-1" disabled>
+                <span id="currentPage">1</span><span class="text-secondary">｜</span><span class="text-secondary" id="totalPage">1</span>
+              </button>
+              <button class="btn text-secondary" id="addBtn">
+                <i class="bi bi-chevron-right"></i>
+              </button> 
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="productList" class="bg-200">
+        <div class="container py-0 py-lg-4">
+          <div class="row">
+            <div class="col-lg-4 mb-3 bg-black rounded">
+              <div class="px-3 h-100">
+                <img src="/assets/img/SS_Web.jpg" class="img-fluid py-4 d-none d-lg-block" />
+                <div class="row">
+                  <div class="col-6 col-lg-12 my-3">
+                    <label class="form-label mb-2 text-secondary small">CATEGORY</label>
+                    <select class="form-control bg-black text-white border-0 border-bottom rounded-0" id="category">
+                      <option value="">All</option>
+                    </select>
+                  </div>
+                  <div class="col-6 col-lg-12 my-3">
+                    <label class="form-label mb-2 mb-lg-3 text-secondary small">SERIES</label>
+                    <select class="form-control bg-black text-white border-0 border-bottom rounded-0" id="series">
+                      <option value="">All</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="my-2 my-lg-5">
+                  <div class="d-flex">
+                    <label class="form-label mb-2 text-secondary small">KEYWORDS</label>
+                    <a href="javascript:void(0)" class="ms-auto text-secondary" id="clearBtn"><u>clear</u></a>
+                  </div>
+                  <div class="d-flex flex-lg-wrap py-2 overflow-auto" id="keywords">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="fw-bold fs-5 products-title mb-5">
+                All products <span class="fw-normal text-secondary" id="productCount">(0)</span>
+              </div>
+              <div class="row" id="productContainer"> 
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <include src="/en/components/footer.html"></include>
+ 
+    <style>
+      .banner .filter{
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,.75);
+      }
+      .banner .text-shadow{
+        text-shadow: 0 0 16px rgba(255,255,255,1);
+      }
+      #breadcrumb{
+        box-shadow: 0 .25rem .5rem rgba(0,0,0,.375);
+        position: sticky !important;
+        top: 80px;
+        z-index: 1000;        
+      }
+      @media (max-width: 768px){
+        #breadcrumb {
+          top: 64px;
+        }  
+      }
+      @media (max-width: 576px){      
+        #breadcrumb .border-start, #breadcrumb .border-end{
+          border-width: 0 !important;
+        }
+      }
+      .products-title{
+        letter-spacing: 2px;
+        position: relative;
+        display: inline-block;
+        margin-bottom: 2rem;
+      }
+      .products-title::after{
+        content: " ";
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        bottom: -1rem;
+        left: 0;
+        background-color: var(--main-color);
+      }
+      .btn.text-secondary{
+        border: none !important;
+      }
+      .btn.text-secondary.active{
+        color: white !important;
+      }
+      #productContainer.grid img {
+        max-height: 240px;
+      }
+      #productContainer.list img {
+        height: 120px;
+      }      
+      #productContainer.grid .button {
+        margin-top: auto;
+      }
+      #productContainer.list .button {
+        margin-top: auto;
+        margin-bottom: auto;
+        margin-left: auto;
+      }
+      #productContainer.list .title {
+        font-size: 21px;
+        margin: auto 1rem !important;
+      }
+      #productContainer.list > .product{
+        width: 100% !important;
+      }
+      #productContainer.list > .product > div{
+        flex-direction: row !important;
+      }
+      @media (max-width: 576px){
+        #productContainer.list .title {
+          font-size: 16px;
+          margin: auto 0 !important;
+          padding-right: 0 !important;
+        }        
+        #productContainer.list .button {
+          position: absolute;
+          right: 0;
+          bottom: 0;
+        }
+        #productContainer.list .button .btn {
+          font-size: 12px;
+        }
+      }      
+    </style>
+    <script type="module">
+      let productItems = [];
+      let itemFilterd = [];
+      let perPage = 12;
+      let currentPage = 1;
+      let category = {};
+      let keywords = [];
+      let categoryContainer = document.getElementById('category');
+      let seriesContainer = document.getElementById('series');
+      let keywordsContainer = document.getElementById('keywords');
+      let listBtn = document.getElementById('listBtn');
+      let gridBtn = document.getElementById('gridBtn');
+
+      let currentView = 'grid';
+
+      gridBtn.classList.add('active');
+      productContainer.classList.add(currentView);      
+      listBtn.addEventListener('click', (event) => {
+        currentView = 'list';
+        event.target.closest('button').classList.add('active');
+        gridBtn.classList.remove('active');
+        productContainer.classList.remove('grid');
+        productContainer.classList.add(currentView);
+      })
+
+      gridBtn.addEventListener('click', (event) => {
+        currentView = 'grid';
+        event.target.closest('button').classList.add('active');
+        listBtn.classList.remove('active');
+        productContainer.classList.remove('list');
+        productContainer.classList.add(currentView);
+      })      
+      
+      const createProductHtml = (items = [], currentPage = 1) => {
+        let productContainer = document.getElementById('productContainer');
+        items.forEach(product => {
+        let productEle = document.createElement('div');
+          productEle.className = "col-6 col-lg-4 mb-3 product";
+          productEle.innerHTML = `
+            <div class="bg-300 shadow-sm rounded p-3 h-100 d-flex flex-column position-relative">
+              <div class="text-center mb-3 flex-none">
+                <a href="${product.handle}">
+                  <img src="${product.thumb}" class="img-fluid" />
+                </a>
+              </div>
+              <div class="px-3 title">
+                <div>${product.brand} ${product.series}</div>
+                <p>${product.title}</p>
+              </div>
+              <div class="text-center text-nowrap button">
+                <a class="btn btn-warning" href="${product.handle}"> View Details </a>
+              </div>
+            </div>`;
+         productContainer.appendChild(productEle);
+        })
+      }
+
+      const setPage = (page = 1) => {
+        productContainer.innerHTML = '';
+        let startIndex = (page - 1) * perPage;
+        if(startIndex < itemFilterd.length) {
+          document.getElementById('currentPage').innerText = currentPage;        
+          let items = itemFilterd.slice(startIndex, perPage * page);          
+          createProductHtml(items);
+        }
+      }
+
+      const addKeyWordBtn = (word) => {
+        if(!word) return;
+        let wordsEle = document.createElement('button');
+        wordsEle.className = 'btn btn-dark position-relative text-nowrap me-3 mb-3';
+        wordsEle.innerHTML = `
+          ${word}
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-300"> <i class="bi bi-x-lg"></i> </span>            
+        `;
+        keywordsContainer.appendChild(wordsEle);
+        wordsEle.addEventListener('click', (event) => {
+          if(event.target.tagName === 'I' || event.target.tagName === 'SPAN') {
+            keywords = keywords.filter(w => w !== word);
+            wordsEle.remove();
+            filterItems();            
+          }
+        })        
+      }
+
+      const filterItems = () => {
+        let category = categoryContainer.value;
+        let series = seriesContainer.value;
+        let filterWords = keywords;
+        itemFilterd = [...productItems];
+        if(category) {
+          itemFilterd = itemFilterd.filter(i => i.cate.toUpperCase() === category.toUpperCase());
+        }
+        if(series){
+          itemFilterd = itemFilterd.filter(i => i.series.toUpperCase() === series.toUpperCase());
+        }
+        if(filterWords.length > 0) {
+          keywordsContainer.innerHTML = '';
+          filterWords.forEach(word => {
+            itemFilterd = itemFilterd.filter(i => i.title.toUpperCase().includes(word.toUpperCase()));
+            addKeyWordBtn(word.toUpperCase());
+          })
+        }
+        let totalItems = itemFilterd.length;
+        let totalPage = Math.ceil(totalItems / perPage);
+        document.getElementById('productCount').innerText = `(${totalItems})`;
+        document.getElementById('totalPage').innerText = totalPage;
+        currentPage = 1;
+        setPage(currentPage);
+      }
+
+      document.getElementById('addBtn').addEventListener('click', () => {
+        let totalItems = itemFilterd.length;
+        let totalPage = Math.ceil(totalItems / perPage);
+        if(currentPage >= totalPage ) return;
+        currentPage ++;
+        setPage(currentPage);
+      })
+
+      document.getElementById('minsBtn').addEventListener('click', () => {
+        if(currentPage <= 1 ) return;
+        currentPage --;
+        setPage(currentPage);
+      }) 
+
+      document.getElementById('clearBtn').addEventListener('click', () => {
+        keywords = [];
+        keywordsContainer.innerHTML = '';
+        filterItems();
+      })
+
+      document.getElementById('addKeywordBtn').addEventListener('click', () => {
+        let keywordField = document.getElementById('keywordField');
+        keywords.push(keywordField.value.toUpperCase());
+        addKeyWordBtn(keywordField.value.toUpperCase());
+        keywordField.value = '';
+        filterItems();
+      })
+
+      categoryContainer.addEventListener('change', (event) => {
+        let cate = event.target.value;
+        seriesContainer.innerHTML = '<option value="">All</option>';
+        category[cate]?.forEach(series => {
+          let option = document.createElement("option");
+          option.text = series;
+          seriesContainer.add(option);
+        })
+        filterItems();
+      })
+
+      seriesContainer.addEventListener('change', (event) => {
+        filterItems();
+      })
+      
+      Object.keys($store.product).forEach( (cate, index) => {
+        let cateValue = $store.product[cate].value;
+        category[cateValue] = new Set();
+        let option = document.createElement("option");
+        option.text = cate;
+        option.value = cateValue;
+        categoryContainer.add(option);
+        $store.product[cate].items.forEach( (product, i) => {
+          product.cate = cateValue;
+          product.index = i;
+          category[cateValue].add(product.series);
+          productItems.push(product);
+        });
+        category[cateValue] = Array.from(category[cateValue]);
+      })
+      let urlParams = new URLSearchParams(window.location.search);
+      let params = Object.fromEntries(urlParams);
+      if(params.category && category[params.category]) {
+        categoryContainer.value = params.category;
+        categoryContainer.dispatchEvent(new Event("change"));
+        if(params.series && category[params.category].includes(params.series)){
+          seriesContainer.value = params.series;
+          seriesContainer.dispatchEvent(new Event("change"));
+        }        
+      }
+      if(params.search) {
+        keywords = params.search.split(',');
+        keywords = keywords.map(k => k.toUpperCase());
+      }
+      
+      filterItems();
+      setPage(currentPage);
+      
+      if(window.innerWidth <= 576 ){
+        listBtn.click();
+      }
+
+    </script> 
+  </body>
+</html>
